@@ -8,6 +8,29 @@ global:
   ## @param global.imageRegistry Global Docker image registry
   imageRegistry: gsoci.azurecr.io
 
+ciliumNetworkPolicy:
+  # -- Render CiliumNetworkPolicies. When false, plain NetworkPolicies are rendered instead.
+  enabled: true
+  # -- Cilium entities the API server's webhook calls come from. AKS needs [cluster].
+  webhookIngressFromEntities:
+    - kube-apiserver
+    - remote-node
+  admissionController:
+    # -- Replaces the default admission controller egress rules when set.
+    egress: []
+    # -- Replaces the default admission controller ingress rules when set.
+    ingress: []
+  recommender:
+    # -- Replaces the default recommender egress rules when set.
+    egress: []
+    # -- Replaces the default recommender ingress rules when set.
+    ingress: []
+  updater:
+    # -- Replaces the default updater egress rules when set.
+    egress: []
+    # -- Replaces the default updater ingress rules when set.
+    ingress: []
+
 vertical-pod-autoscaler:
 
   ## @section Admission controller parameters
