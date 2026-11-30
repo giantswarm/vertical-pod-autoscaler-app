@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### [Unreleased]
 
+## [6.2.0] - 2026-11-30
+
 ### Changed
 
 - Replace the network policies with CiliumNetworkPolicies that allow only the API server, the webhook calls from the API server and metrics scraping by the monitoring agent. Plain NetworkPolicies remain as a fallback when `ciliumNetworkPolicy.enabled` is false.
@@ -472,7 +474,8 @@ alerts.
 
 - First vertical-pod-autoscaler version 0.8.0
 
-[Unreleased]: https://github.com/giantswarm/vertical-pod-autoscaler-app/compare/v6.1.2...HEAD
+[Unreleased]: https://github.com/giantswarm/vertical-pod-autoscaler-app/compare/v6.2.0...HEAD
+[6.2.0]: https://github.com/giantswarm/vertical-pod-autoscaler-app/compare/v6.1.2...v6.2.0
 [6.1.2]: https://github.com/giantswarm/vertical-pod-autoscaler-app/compare/v6.1.1...v6.1.2
 [6.1.1]: https://github.com/giantswarm/vertical-pod-autoscaler-app/compare/v6.1.0...v6.1.1
 [6.1.0]: https://github.com/giantswarm/vertical-pod-autoscaler-app/compare/v6.0.1...v6.1.0
