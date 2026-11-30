@@ -1,3 +1,31 @@
+{{- $vpa := index .Values "vertical-pod-autoscaler" }}
+{{- $cnp := .Values.ciliumNetworkPolicy }}
+{{- if $cnp.enabled }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ include "vertical-pod-autoscaler.updater.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "vertical-pod-autoscaler.updater.labels" . | nindent 4 }}
+spec:
+  endpointSelector:
+    matchLabels:
+      {{- include "vertical-pod-autoscaler.updater.selectorLabels" . | nindent 6 }}
+  egress:
+  {{- with $cnp.updater.egress }}
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+    # Reads the VPA objects and evicts pods.
+    {{- include "vertical-pod-autoscaler.ciliumNetworkPolicy.egress" . | nindent 4 }}
+  {{- end }}
+  ingress:
+  {{- with $cnp.updater.ingress }}
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+    {{- include "vertical-pod-autoscaler.ciliumNetworkPolicy.metricsIngress" (dict "port" $vpa.updater.containerPorts.metrics) | nindent 4 }}
+  {{- end }}
+{{- else }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -13,12 +41,11 @@ spec:
   - Ingress
   - Egress
   ingress:
-  - ports:
-    - protocol: TCP
-      port: {{ (index .Values "vertical-pod-autoscaler").updater.containerPorts.metrics }}
+  {{- include "vertical-pod-autoscaler.networkPolicy.metricsIngress" (dict "port" $vpa.updater.containerPorts.metrics) | nindent 2 }}
   egress:
   - ports:
     - protocol: TCP
       port: 443
     - protocol: TCP
       port: 6443
+{{- end }}

@@ -1,3 +1,38 @@
+{{- $vpa := index .Values "vertical-pod-autoscaler" }}
+{{- $cnp := .Values.ciliumNetworkPolicy }}
+{{- if $cnp.enabled }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ include "vertical-pod-autoscaler.admissionController.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "vertical-pod-autoscaler.admissionController.labels" . | nindent 4 }}
+spec:
+  endpointSelector:
+    matchLabels:
+      {{- include "vertical-pod-autoscaler.admissionController.selectorLabels" . | nindent 6 }}
+  egress:
+  {{- with $cnp.admissionController.egress }}
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+    # Reads the VPA objects and registers its mutating webhook.
+    {{- include "vertical-pod-autoscaler.ciliumNetworkPolicy.egress" . | nindent 4 }}
+  {{- end }}
+  ingress:
+  {{- with $cnp.admissionController.ingress }}
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+    # Mutating webhook calls from the API server.
+    - fromEntities:
+        {{- toYaml $cnp.webhookIngressFromEntities | nindent 8 }}
+      toPorts:
+        - ports:
+            - port: {{ $vpa.admissionController.containerPorts.https | quote }}
+              protocol: TCP
+    {{- include "vertical-pod-autoscaler.ciliumNetworkPolicy.metricsIngress" (dict "port" $vpa.admissionController.containerPorts.metrics) | nindent 4 }}
+  {{- end }}
+{{- else }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -15,12 +50,12 @@ spec:
   ingress:
   - ports:
     - protocol: TCP
-      port: {{ (index .Values "vertical-pod-autoscaler").admissionController.containerPorts.https }}
-    - protocol: TCP
-      port: {{ (index .Values "vertical-pod-autoscaler").admissionController.containerPorts.metrics }}
+      port: {{ $vpa.admissionController.containerPorts.https }}
+  {{- include "vertical-pod-autoscaler.networkPolicy.metricsIngress" (dict "port" $vpa.admissionController.containerPorts.metrics) | nindent 2 }}
   egress:
   - ports:
     - protocol: TCP
       port: 443
     - protocol: TCP
       port: 6443
+{{- end }}

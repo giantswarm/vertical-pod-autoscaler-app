@@ -1,6 +1,6 @@
 # vertical-pod-autoscaler-app
 
-![Version: 6.1.1](https://img.shields.io/badge/Version-6.1.1-informational?style=flat-square) ![AppVersion: 1.5.1](https://img.shields.io/badge/AppVersion-1.5.1-informational?style=flat-square)
+![Version: 6.1.2](https://img.shields.io/badge/Version-6.1.2-informational?style=flat-square) ![AppVersion: 1.5.1](https://img.shields.io/badge/AppVersion-1.5.1-informational?style=flat-square)
 
 A Helm chart for the Vertical Pod Autoscaler.
 
@@ -16,6 +16,14 @@ A Helm chart for the Vertical Pod Autoscaler.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| ciliumNetworkPolicy.admissionController.egress | list | `[]` | Replaces the default admission controller egress rules when set. |
+| ciliumNetworkPolicy.admissionController.ingress | list | `[]` | Replaces the default admission controller ingress rules when set. |
+| ciliumNetworkPolicy.enabled | bool | `true` | Render CiliumNetworkPolicies. When false, plain NetworkPolicies are rendered instead. |
+| ciliumNetworkPolicy.recommender.egress | list | `[]` | Replaces the default recommender egress rules when set. |
+| ciliumNetworkPolicy.recommender.ingress | list | `[]` | Replaces the default recommender ingress rules when set. |
+| ciliumNetworkPolicy.updater.egress | list | `[]` | Replaces the default updater egress rules when set. |
+| ciliumNetworkPolicy.updater.ingress | list | `[]` | Replaces the default updater ingress rules when set. |
+| ciliumNetworkPolicy.webhookIngressFromEntities | list | `["kube-apiserver","remote-node"]` | Cilium entities the API server's webhook calls come from. AKS needs [cluster]. |
 | global.imageRegistry | string | `"gsoci.azurecr.io"` |  |
 | vertical-pod-autoscaler.admissionController.extraArgs.kube-api-burst | int | `75` |  |
 | vertical-pod-autoscaler.admissionController.extraArgs.kube-api-qps | int | `50` |  |
