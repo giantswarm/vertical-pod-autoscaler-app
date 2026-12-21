@@ -18,5 +18,5 @@ spec:
       {{- toYaml . | nindent 6 }}
       {{- end }}
   updatePolicy:
-    updateMode: Auto
+    updateMode: InPlaceOrRecreate
 {{- end }}
