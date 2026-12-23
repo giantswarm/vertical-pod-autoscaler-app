@@ -32,7 +32,7 @@ spec:
       maxAllowed:
         memory: 500Mi
   updatePolicy:
-    updateMode: Auto
+    updateMode: InPlaceOrRecreate
 ```
 
 This will look for `fluent-bit` containers of the `fluent-logshipping` DaemonSet and manage their memory requests. It will automatically adjust it between `100Mi` and `500Mi`.
