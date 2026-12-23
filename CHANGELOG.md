@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Replace the network policies with CiliumNetworkPolicies that allow only the API server, the webhook calls from the API server and metrics scraping by the monitoring agent. Plain NetworkPolicies remain as a fallback when `ciliumNetworkPolicy.enabled` is false.
 
+### Fixed
+
+- Replace the deprecated VPA `updateMode: Auto` with `InPlaceOrRecreate` for the VPA components, which resizes the pod in place when it can and recreates it otherwise.
+
 ## [6.1.2] - 2026-02-24
 
 ### Fixed
